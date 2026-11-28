@@ -1,0 +1,106 @@
+==============================================================================
+STATISTICAL SUMMARY — Oxford University Press
+==============================================================================
+Generated: 2026-11-28 11:49
+Publisher: Oxford University Press
+Source:    /Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data/analysis/master_combined.csv
+==============================================================================
+1. SAMPLE DESCRIPTION
+==============================================================================
+N papers (analysis sample):       847
+Journals:                         5
+Years:                            [2005, 2010, 2015, 2020, 2025]
+
+Papers by journal:
+  Bioinformatics                           148
+  Brain                                    196
+  Cerebral_Cortex                          169
+  Nucleic_Acids_Research                   180
+  Schizophrenia_Bulletin                   154
+
+Papers by journal × year:
+year                    2005  2010  2015  2020  2025  All
+journal                                                  
+Bioinformatics            27    31    31    23    36  148
+Brain                     40    40    40    36    40  196
+Cerebral_Cortex           32    29    29    39    40  169
+Nucleic_Acids_Research    40    40    32    32    36  180
+Schizophrenia_Bulletin    39    16    36    40    23  154
+All                      178   156   168   170   175  847
+==============================================================================
+2. DESCRIPTIVE STATISTICS
+==============================================================================
+Active voice score :  mean=0.5561  SD=0.1424  median=0.5556  min=0.1477  max=1.0000
+Passive voice score:  mean=0.4439  SD=0.1424  median=0.4444  min=0.0000  max=0.8523
+Citations per year :  mean=10.4630  SD=66.8525  median=4.3810  min=0.0000  max=1894.8120
+JIF-norm cites/yr  :  mean=1.5958  SD=13.5455  median=0.5669  min=0.0000  max=388.5200
+==============================================================================
+3. WITHIN-PUBLISHER ANOVAs (Across Subsequent Journals & Years)
+==============================================================================
+One-way ANOVA (active_ratio ~ journal): F(4, 842) = 35.1371,  p = 3.650e-27
+One-way ANOVA (active_ratio ~ year):    F(4, 842) = 4.8333,  p = 7.386e-04
+
+Two-Way ANOVA (journal × year):
+                         sum_sq     df          F        PR(>F)
+C(journal)             2.482828    4.0  36.583158  3.600103e-28
+C(year_c)              0.413609    4.0   6.094304  7.798483e-05
+C(journal):C(year_c)   0.343024   16.0   1.263568  2.138975e-01
+Residual              13.946889  822.0        NaN           NaN
+==============================================================================
+4. PER-JOURNAL TEMPORAL TRENDS (active_ratio ~ year)
+==============================================================================
+Journal                                    n      slope         SE       R2            p
+--------------------------------------------------------------------------------------
+Bioinformatics                           148   +0.00497    0.00121   0.1028    7.086e-05
+Brain                                    196   +0.00164    0.00159   0.0054    3.038e-01
+Cerebral_Cortex                          169   +0.00211    0.00135   0.0145    1.188e-01
+Nucleic_Acids_Research                   180   +0.00170    0.00117   0.0117    1.481e-01
+Schizophrenia_Bulletin                   154   +0.00168    0.00161   0.0072    2.971e-01
+--------------------------------------------------------------------------------------
+Oxford University Press (Overall)        847   +0.00245    0.00068   0.0152    3.230e-04
+==============================================================================
+5. MULTIVARIABLE OLS REGRESSIONS (DV = citations_per_year, HC3 Robust SE)
+==============================================================================
+--- Model 1: active_ratio only (N=847, R²=0.0022) ---
+  OLS: b=-22.0727  SE=16.1310  p=1.716e-01
+  HC3: b=-22.0727  SE=7.1182  95% CI [-36.0241, -8.1213]  p=1.929e-03
+--- Model 2: + Journal Impact Factor (N=847, R²=0.0025) ---
+  OLS: b=-23.4742  SE=16.3920  p=1.525e-01
+  HC3: b=-23.4742  SE=9.7048  95% CI [-42.4952, -4.4532]  p=1.557e-02
+--- Model 3: + publication year (N=847, R²=0.0026) ---
+  OLS: b=-22.6100  SE=16.7223  p=1.767e-01
+  HC3: b=-22.6100  SE=8.8732  95% CI [-40.0011, -5.2189]  p=1.083e-02
+--- Model 4: + journal fixed effects (N=847, R²=0.0131) ---
+  OLS: b=-32.3929  SE=17.5402  p=6.513e-02
+  HC3: b=-32.3929  SE=16.5531  95% CI [-64.8363, +0.0504]  p=5.036e-02
+==============================================================================
+6. NEGATIVE BINOMIAL & JIF-NORMALIZED OUTCOMES
+==============================================================================
+Negative Binomial (N=753 papers with >=1 citation):
+  Active voice (per +0.10): IRR = 0.8218  95% CI [0.7773, 0.8688]  p = 4.670e-12
+  JIF (per +1.0):           IRR = 0.9731  95% CI [0.9528, 0.9938]  p = 1.128e-02
+
+JIF-Normalized Citations (cites/yr / JIF ~ active_ratio, n=847):
+  b = -2.3272  SE = 3.2711  R² = 0.0006  p = 4.770e-01
+==============================================================================
+7. SUBSEQUENT JOURNALS DESCRIPTIVE SUMMARY (Active Voice)
+==============================================================================
+Journal                                    JIF     n     mean       SD               95% CI
+------------------------------------------------------------------------------------------
+Bioinformatics                            6.02   148   0.6343   0.1116   [0.6163, 0.6523]
+Brain                                     7.54   196   0.5211   0.1578   [0.4990, 0.5432]
+Cerebral_Cortex                           6.19   169   0.5398   0.1269   [0.5206, 0.5589]
+Nucleic_Acids_Research                    7.55   180   0.4936   0.1137   [0.4770, 0.5102]
+Schizophrenia_Bulletin                    2.87   154   0.6164   0.1400   [0.5943, 0.6385]
+
+Year-by-Year Descriptive Summary:
+  year     n  mean_active       SD  mean_cites/yr        SD
+  --------------------------------------------------------
+  2005   178       0.5262   0.1216         7.3951    7.9048
+  2010   156       0.5573   0.1493        18.9591  151.4998
+  2015   168       0.5584   0.1425        10.8950   28.0543
+  2020   170       0.5479   0.1409         8.7167   17.1988
+  2025   175       0.5910   0.1508         7.2914    9.4911
+==============================================================================
+END OF STATISTICAL SUMMARY — Oxford University Press
+==============================================================================
