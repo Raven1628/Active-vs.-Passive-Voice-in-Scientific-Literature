@@ -1,14 +1,14 @@
 ==============================================================================
 COMBINED CROSS-PUBLISHER STATISTICAL SUMMARY
 ==============================================================================
-Generated: 2026-11-28 11:49
+Generated: 2026-12-04 17:35
 Source:    /Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data/analysis/master_combined.csv
 ==============================================================================
 1. SAMPLE OVERVIEW
 ==============================================================================
-Total papers:       5044
+Total papers:       5444
 Publishers:         6 (Elsevier, MDPI, Nature / Springer, Oxford University Press, Taylor & Francis, Wiley)
-Journals:           36
+Journals:           35
 Years:              [2005, 2010, 2015, 2020, 2025]
 
 Papers by Publisher x Year:
@@ -16,43 +16,43 @@ year                     2005  2010  2015  2020  2025   All
 publisher                                                  
 Elsevier                  233   241   215   209   149  1047
 MDPI                       80    83    87    99   110   459
-Nature / Springer         205   158   132   195   218   908
+Nature / Springer         205   190   169   195   218   977
 Oxford University Press   178   156   168   170   175   847
-Taylor & Francis          176   211   151   126   170   834
-Wiley                     203   213   182   173   178   949
-All                      1075  1062   935   972  1000  5044
+Taylor & Francis          182   212   215   257   217  1083
+Wiley                     239   221   191   185   195  1031
+All                      1117  1103  1045  1115  1064  5444
 
 ==============================================================================
 2. OVERALL DESCRIPTIVES & TEMPORAL TREND
 ==============================================================================
-Active voice score:   mean = 0.6049, SD = 0.1716, median = 0.6311
-Citations per year:   mean = 11.0543, SD = 40.3565, median = 3.0620
+Active voice score:   mean = 0.6006, SD = 0.1702, median = 0.6250
+Citations per year:   mean = 11.0238, SD = 39.4131, median = 3.1250
 Sample-wide OLS trend (active_ratio ~ year):
-  b = +0.00022/year, SE = 0.00034, R2 = 0.0001, p = 5.075e-01
+  b = -0.00007/year, SE = 0.00033, R2 = 0.0000, p = 8.209e-01
 
-Between-Publisher ANOVA: F(5, 5038) = 199.41, p = 1.827e-194
-Between-Journal ANOVA:   F(35, 5008) = 67.29, p = 0.000e+00
+Between-Publisher ANOVA: F(5, 5438) = 224.19, p = 3.703e-218
+Between-Journal ANOVA:   F(34, 5409) = 73.75, p = 0.000e+00
 
 ==============================================================================
 3. MULTIVARIABLE OLS REGRESSION (HC3 ROBUST SE, DV = citations_per_year)
 ==============================================================================
                              Model    N  Active_Voice_Coef  HC3_SE  CI_95_Low  CI_95_High   P_Value     R2
-                Model 1: Bivariate 5044           -23.2919  2.9204   -29.0158    -17.5680 1.517e-15 0.0098
-                    Model 2: + JIF 5044           -25.1788  2.7221   -30.5140    -19.8436 2.248e-20 0.0803
-       Model 3: + Publication Year 5044           -25.2177  2.7149   -30.5387    -19.8966 1.562e-20 0.0815
-Model 4: + Publisher Fixed Effects 5044           -29.1104  2.8556   -34.7073    -23.5135 2.108e-24 0.0851
-  Model 5: + Journal Fixed Effects 5044           -36.1945  4.3333   -44.6876    -27.7014 6.675e-17 0.0963
+                Model 1: Bivariate 5362           -20.1286  2.7453   -25.5093    -14.7479 2.267e-13 0.0076
+                    Model 2: + JIF 5362           -23.6640  2.5960   -28.7520    -18.5759 7.820e-20 0.0826
+       Model 3: + Publication Year 5362           -23.5801  2.5945   -28.6653    -18.4950 1.005e-19 0.0836
+Model 4: + Publisher Fixed Effects 5362           -26.9335  2.7794   -32.3809    -21.4860 3.311e-22 0.0864
+  Model 5: + Journal Fixed Effects 5362           -33.6141  4.1498   -41.7477    -25.4806 5.491e-16 0.0977
 
 ==============================================================================
 4. JIF-NORMALIZED CITATION OUTCOME (citations/year / JIF ~ active_ratio)
 ==============================================================================
-N = 5044 papers (JIF > 0)
-b = -0.7821, SE = 0.5373, R2 = 0.0004, p = 1.455e-01
+N = 5362 papers (JIF > 0)
+b = -0.7406, SE = 0.5110, R2 = 0.0004, p = 1.473e-01
 
 ==============================================================================
 5. NEGATIVE BINOMIAL COUNT MODEL (offset = log(years_since), + Publisher FE)
 ==============================================================================
-N (citations >= 1) = 4638
-Active voice (+0.10): IRR = 0.9526, 95% CI [0.9346, 0.9709], p = 5.803e-07
-JIF (+1.0):           IRR = 1.0515, 95% CI [1.0476, 1.0554], p = 3.130e-154
+N (citations >= 1) = 4942
+Active voice (+0.10): IRR = 0.9706, 95% CI [0.9528, 0.9888], p = 1.626e-03
+JIF (+1.0):           IRR = 1.0509, 95% CI [1.0470, 1.0548], p = 1.395e-154
 ==============================================================================

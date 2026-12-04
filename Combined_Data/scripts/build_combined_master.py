@@ -38,7 +38,36 @@ if not frames:
     raise RuntimeError("No analyzed publisher CSVs found.")
 
 master = pd.concat(frames, ignore_index=True)
+
+df["norm_doi"] = (
+    df["paper_id"]
+    .astype(str)
+    .str.strip()
+    .str.lower()
+    .str.replace(":", "/", regex=False)
+    .str.replace("_", "/", n=1, regex=False)
+)
+before_dedup = len(df)
+df = df.drop_duplicates(subset=["norm_doi"], keep="first").drop(columns=["norm_doi"]).reset_index(drop=True)
+if before_dedup != len(df):
+    print(f"Removed {before_dedup - len(df)} duplicate DOI rows.")
+
 out_csv = os.path.join(OUT_DIR, "master_combined.csv")
+
+# DEDUP_PATCH_APPLIED
+df["norm_doi"] = (
+    df["paper_id"]
+    .astype(str)
+    .str.strip()
+    .str.lower()
+    .str.replace(":", "/", regex=False)
+    .str.replace("_", "/", n=1, regex=False)
+)
+before_dedup = len(df)
+df = df.drop_duplicates(subset=["norm_doi"], keep="first").drop(columns=["norm_doi"]).reset_index(drop=True)
+if before_dedup != len(df):
+    print(f"Removed {before_dedup - len(df)} duplicate DOI rows.")
+
 master.to_csv(out_csv, index=False)
 print(f"Saved {len(master)} combined papers across {master['publisher'].nunique()} publishers ({master['journal'].nunique()} journals)")
 print(pd.crosstab(master["publisher"], master["year"], margins=True))

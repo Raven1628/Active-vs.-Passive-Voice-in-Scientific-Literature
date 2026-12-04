@@ -100,7 +100,7 @@ fig, (ax1, ax2) = plt.subplots(
 )
 
 ax1.text(-0.14, 1.03, "(a)", transform=ax1.transAxes, fontsize=13, fontweight="bold", va="top")
-ax1.set_title("Between- and within-publisher variation in active voice usage", loc="left", fontsize=12.5, fontweight="bold", pad=10)
+ax1.set_title("Figure 5. Between- and within-publisher variation in active voice usage", loc="left", fontsize=12.5, fontweight="bold", pad=10)
 
 y_positions = list()
 y_labels = list()
@@ -175,6 +175,6 @@ ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.45), ncol=3, frameon=True
 ax2.spines["top"].set_visible(False)
 ax2.spines["right"].set_visible(False)
 
-out_fig = os.path.join(BASE, "figures", "fig_between_and_within_publisher_variance.png")
+out_fig = os.path.join(BASE, "figures", "fig5_between_and_within_publisher_variance.png")
 plt.savefig(out_fig, dpi=300, bbox_inches="tight")
 print(f"\nWrote {out_fig}")

@@ -48,7 +48,7 @@ nrows = int(np.ceil(n_j / ncols))
 
 fig, axes = plt.subplots(nrows, ncols, figsize=(18, 3.0 * nrows + 1.2), dpi=300)
 axes = np.array(axes).reshape(-1)
-fig.suptitle("Figure S4. Active voice usage over time across all individual journals (2005–2025)", fontsize=15, fontweight="bold", y=0.995)
+fig.suptitle("Figure S3. Active voice usage over time across all individual journals (2005–2025)", fontsize=15, fontweight="bold", y=0.995)
 
 x_grid = np.linspace(2005, 2025, 100)
 
@@ -59,7 +59,7 @@ for idx, row in journals_meta.iterrows():
     color = PALETTE.get(pub, "#1f77b4")
 
     sub = df[df["journal"] == journal]
-    grp = sub.groupby("year")["active_ratio"].agg(["mean", "count", "sem"]).reindex(TARGET_YEARS).dropna(subset=["mean"])
+    grp = sub.groupby("year")["active_ratio"].agg(["mean", "count", "sem"]).reindex(TARGET_YEARS).dropna(subset=["mean"]).fillna({"sem": 0.0})
     res = stats.linregress(sub["year"], sub["active_ratio"])
 
     ax.axhline(sub["active_ratio"].mean(), color="gray", linestyle=":", linewidth=0.9, zorder=1)
@@ -102,6 +102,6 @@ legend_handles = [
 fig.legend(handles=legend_handles, title="Publisher", loc="upper center", bbox_to_anchor=(0.5, 0.975), ncol=len(pubs_present), frameon=True, fontsize=8.5, title_fontsize=9)
 
 plt.tight_layout(rect=[0, 0, 1, 0.945])
-out_s4 = os.path.join(BASE, "figures", "figS4_all_journals_temporal_grid.png")
+out_s4 = os.path.join(BASE, "figures", "figS3_all_journals_temporal_grid.png")
 plt.savefig(out_s4, dpi=300, bbox_inches="tight")
 print(f"Wrote {out_s4}")
