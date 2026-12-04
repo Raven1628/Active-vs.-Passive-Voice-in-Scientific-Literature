@@ -1,6 +1,0 @@
-Model,N,Active_Voice_Coef,HC3_SE,CI_95_Low,CI_95_High,P_Value,R2
-Model 1: Bivariate,5444,-20.2468,2.7336,-25.6045,-14.8891,1.294e-13,0.0078
-Model 2: + JIF,5444,-23.5074,2.577,-28.5581,-18.4566,7.366e-20,0.083
-Model 3: + Publication Year,5444,-23.4402,2.5751,-28.4872,-18.3931,8.812e-20,0.0839
-Model 4: + Publisher Fixed Effects,5444,-26.8592,2.7542,-32.2573,-21.461,1.807e-22,0.0867
-Model 5: + Journal Fixed Effects,5444,-33.3879,4.0897,-41.4036,-25.3722,3.246e-16,0.0981
