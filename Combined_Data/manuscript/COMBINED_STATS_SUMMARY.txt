@@ -1,7 +1,7 @@
 ==============================================================================
 COMBINED CROSS-PUBLISHER STATISTICAL SUMMARY
 ==============================================================================
-Generated: 2026-12-04 17:35
+Generated: 2026-12-04 17:43
 Source:    /Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data/analysis/master_combined.csv
 ==============================================================================
 1. SAMPLE OVERVIEW
@@ -26,7 +26,7 @@ All                      1117  1103  1045  1115  1064  5444
 2. OVERALL DESCRIPTIVES & TEMPORAL TREND
 ==============================================================================
 Active voice score:   mean = 0.6006, SD = 0.1702, median = 0.6250
-Citations per year:   mean = 11.0238, SD = 39.4131, median = 3.1250
+Citations per year:   mean = 10.9239, SD = 39.1275, median = 3.1250
 Sample-wide OLS trend (active_ratio ~ year):
   b = -0.00007/year, SE = 0.00033, R2 = 0.0000, p = 8.209e-01
 
@@ -37,22 +37,22 @@ Between-Journal ANOVA:   F(34, 5409) = 73.75, p = 0.000e+00
 3. MULTIVARIABLE OLS REGRESSION (HC3 ROBUST SE, DV = citations_per_year)
 ==============================================================================
                              Model    N  Active_Voice_Coef  HC3_SE  CI_95_Low  CI_95_High   P_Value     R2
-                Model 1: Bivariate 5362           -20.1286  2.7453   -25.5093    -14.7479 2.267e-13 0.0076
-                    Model 2: + JIF 5362           -23.6640  2.5960   -28.7520    -18.5759 7.820e-20 0.0826
-       Model 3: + Publication Year 5362           -23.5801  2.5945   -28.6653    -18.4950 1.005e-19 0.0836
-Model 4: + Publisher Fixed Effects 5362           -26.9335  2.7794   -32.3809    -21.4860 3.311e-22 0.0864
-  Model 5: + Journal Fixed Effects 5362           -33.6141  4.1498   -41.7477    -25.4806 5.491e-16 0.0977
+                Model 1: Bivariate 5444           -20.2468  2.7336   -25.6045    -14.8891 1.294e-13 0.0078
+                    Model 2: + JIF 5444           -23.5074  2.5770   -28.5581    -18.4566 7.366e-20 0.0830
+       Model 3: + Publication Year 5444           -23.4402  2.5751   -28.4872    -18.3931 8.812e-20 0.0839
+Model 4: + Publisher Fixed Effects 5444           -26.8592  2.7542   -32.2573    -21.4610 1.807e-22 0.0867
+  Model 5: + Journal Fixed Effects 5444           -33.3879  4.0897   -41.4036    -25.3722 3.246e-16 0.0981
 
 ==============================================================================
 4. JIF-NORMALIZED CITATION OUTCOME (citations/year / JIF ~ active_ratio)
 ==============================================================================
-N = 5362 papers (JIF > 0)
-b = -0.7406, SE = 0.5110, R2 = 0.0004, p = 1.473e-01
+N = 5444 papers (JIF > 0)
+b = -0.7632, SE = 0.5054, R2 = 0.0004, p = 1.310e-01
 
 ==============================================================================
 5. NEGATIVE BINOMIAL COUNT MODEL (offset = log(years_since), + Publisher FE)
 ==============================================================================
-N (citations >= 1) = 4942
-Active voice (+0.10): IRR = 0.9706, 95% CI [0.9528, 0.9888], p = 1.626e-03
-JIF (+1.0):           IRR = 1.0509, 95% CI [1.0470, 1.0548], p = 1.395e-154
+N (citations >= 1) = 5004
+Active voice (+0.10): IRR = 0.9689, 95% CI [0.9511, 0.9869], p = 7.885e-04
+JIF (+1.0):           IRR = 1.0509, 95% CI [1.0470, 1.0547], p = 1.274e-154
 ==============================================================================
