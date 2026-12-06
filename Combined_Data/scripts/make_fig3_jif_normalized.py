@@ -9,11 +9,11 @@ BASE = "/Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data
 df = pd.read_csv(os.path.join(BASE, "analysis", "master_combined.csv"))
 df = df.dropna(subset=["cites_norm", "active_ratio"]).copy()
 
-PUB_ORDER = ("Wiley", "Elsevier", "Nature / Springer", "Oxford University Press", "MDPI", "Taylor & Francis")
+PUB_ORDER = ("Wiley", "Elsevier", "Springer Nature", "Oxford University Press", "MDPI", "Taylor & Francis")
 PALETTE = {
     "Wiley": "#1f77b4",
     "Elsevier": "#ff7f0e",
-    "Nature / Springer": "#2ca02c",
+    "Springer Nature": "#2ca02c",
     "Oxford University Press": "#d62728",
     "MDPI": "#9467bd",
     "Taylor & Francis": "#8c564b",
@@ -36,11 +36,11 @@ pubs = [p for p in PUB_ORDER if p in df["publisher"].unique()]
 ncols = 3
 nrows = int(np.ceil(len(pubs) / ncols))
 ratios = (1.15,) + (1.0,) * nrows
-y_max = max(float(np.ceil(np.percentile(df["cites_norm"], 97) * 1.15 * 2) / 2), 2.0)
+y_max = 9.0
 
 fig = plt.figure(figsize=(15, 4.4 + 3.2 * nrows), dpi=300)
 gs = gridspec.GridSpec(nrows + 1, ncols, height_ratios=ratios, hspace=0.45, wspace=0.28)
-fig.suptitle("Figure 3. JIF-normalized citation rate vs. active voice across publishers", fontsize=15, fontweight="bold", y=0.98)
+fig.suptitle("JIF-normalized citation rate vs. active voice across publishers", fontsize=15, fontweight="bold", y=0.98)
 
 ax_top = fig.add_subplot(gs[0, :])
 ax_top.text(-0.06, 1.08, "(a)", transform=ax_top.transAxes, fontsize=13, fontweight="bold", va="top")
@@ -67,14 +67,14 @@ ax_top.errorbar(binned["xm"], binned["ym"], yerr=1.96 * binned["sem"], fmt="o", 
 
 ax_top.text(
     0.02, 0.93,
-    f"OLS slope: b = {res_all.slope:+.4f} (SE = {res_all.stderr:.4f})\nR² = {res_all.rvalue**2:.3f}, p = {fmt_p(res_all.pvalue)} {p_stars(res_all.pvalue)}\nn = {len(df)} papers ({df['journal'].nunique()} journals)",
+    f"OLS slope: b = {res_all.slope:+.4f} (SE = {res_all.stderr:.4f})\nR² = {res_all.rvalue**2:.4f}, p = {fmt_p(res_all.pvalue)} {p_stars(res_all.pvalue)}\nn = {len(df)} papers ({df['journal'].nunique()} journals)",
     transform=ax_top.transAxes, fontsize=9, family="monospace", va="top", ha="left",
     bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="black", alpha=0.92), zorder=10
 )
 
 ax_top.set_xlim(0.25, 1.0)
 ax_top.set_xticks(X_TICKS)
-ax_top.set_ylim(0.0, y_max)
+ax_top.set_ylim(0.0, 9.0)
 ax_top.set_ylabel("Citations/year ÷ JIF", fontsize=10.5)
 ax_top.set_xlabel("Active voice proportion", fontsize=10.5)
 ax_top.spines["top"].set_visible(False)
@@ -105,12 +105,13 @@ for idx, pub in enumerate(pubs):
 
     sub["qbin"] = pd.qcut(sub["active_ratio"], q=5, duplicates="drop")
     q_agg = sub.groupby("qbin", observed=True).agg(xm=("active_ratio", "mean"), ym=("cites_norm", "mean"), sem=("cites_norm", "sem"))
-    ax.errorbar(q_agg["xm"], q_agg["ym"], yerr=1.96 * q_agg["sem"], fmt="o", color=color, markersize=4, capsize=2.5, zorder=4)
+    err = 1.96 * q_agg["sem"].fillna(0)
+    ax.errorbar(q_agg["xm"], q_agg["ym"], yerr=[np.minimum(err, q_agg["ym"]), err], fmt="o", color=color, markersize=4, capsize=2.5, zorder=4)
 
     ax.set_title(f"{pub} (n={len(sub)})", fontsize=10, fontweight="bold", color=color, pad=6)
     ax.set_xlim(0.25, 1.0)
     ax.set_xticks(X_TICKS)
-    ax.set_ylim(0.0, y_max)
+    ax.set_ylim(0.0, 9.0)
     ax.tick_params(labelsize=8.5)
     ax.set_ylabel("Cites/yr ÷ JIF", fontsize=9)
     ax.set_xlabel("Active voice", fontsize=9)

@@ -8,7 +8,7 @@ os.makedirs(OUT_DIR, exist_ok=True)
 SOURCES = (
     ("Wiley", os.path.join(ROOT, "analysis", "master_with_jif_analyzed.csv")),
     ("Elsevier", os.path.join(ROOT, "users", "Corinne", "analysis", "master_with_jif_analyzed.csv")),
-    ("Nature / Springer", os.path.join(ROOT, "users", "Maryam", "analysis", "master_with_jif_analyzed.csv")),
+    ("Springer Nature", os.path.join(ROOT, "users", "Maryam", "analysis", "master_with_jif_analyzed.csv")),
     ("Oxford University Press", os.path.join(ROOT, "users", "Tina", "analysis", "master_with_jif_analyzed.csv")),
     ("MDPI", os.path.join(ROOT, "users", "Gracie", "analysis", "master_with_jif_analyzed.csv")),
     ("Taylor & Francis", os.path.join(ROOT, "users", "Emma", "analysis", "master_with_jif_analyzed.csv")),

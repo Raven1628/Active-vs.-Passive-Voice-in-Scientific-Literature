@@ -1,7 +1,7 @@
 ==============================================================================
 FULL STATISTICAL SUMMARY — Combined Cross-Publisher Dataset
 ==============================================================================
-Generated: 2026-12-04 17:43
+Generated: 2026-12-06 13:21
 Source:    /Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data/analysis/master_combined.csv
 ==============================================================================
 1. SAMPLE DESCRIPTION
@@ -14,8 +14,8 @@ Years:                            [2005, 2010, 2015, 2020, 2025]
 Papers by publisher:
   Elsevier                        1047
   MDPI                             459
-  Nature / Springer                977
   Oxford University Press          847
+  Springer Nature                  977
   Taylor & Francis                1083
   Wiley                           1031
 
@@ -24,8 +24,8 @@ year                     2005  2010  2015  2020  2025   All
 publisher                                                  
 Elsevier                  233   241   215   209   149  1047
 MDPI                       80    83    87    99   110   459
-Nature / Springer         205   190   169   195   218   977
 Oxford University Press   178   156   168   170   175   847
+Springer Nature           205   190   169   195   218   977
 Taylor & Francis          182   212   215   257   217  1083
 Wiley                     239   221   191   185   195  1031
 All                      1117  1103  1045  1115  1064  5444
@@ -41,8 +41,8 @@ Papers by year:
 ==============================================================================
 Active voice score :  mean=0.6006  SD=0.1702  median=0.6250  min=0.0476  max=1.0000
 Passive voice score:  mean=0.3994  SD=0.1702  median=0.3750  min=0.0000  max=0.9524
-Citations per year :  mean=10.9239  SD=39.1275  median=3.1250  min=0.0000  max=1894.8120
-JIF-norm cites/yr  :  mean=1.3736  SD=6.3464  median=0.6909  min=0.0000  max=388.5200
+Citations per year :  mean=10.8764  SD=39.1185  median=3.0625  min=0.0000  max=1894.8125
+JIF-norm cites/yr  :  mean=1.3549  SD=6.3347  median=0.6819  min=0.0000  max=388.5201
 ==============================================================================
 3. BETWEEN-PUBLISHER & BETWEEN-JOURNAL ANOVAs
 ==============================================================================
@@ -72,8 +72,8 @@ Publisher                        n      slope         SE       R2            p
 ------------------------------------------------------------------------------
 Elsevier                      1047   +0.00507    0.00052   0.0843    8.668e-22
 MDPI                           459   +0.00460    0.00093   0.0510    1.023e-06
-Nature / Springer              977   -0.00924    0.00101   0.0790    3.419e-19
 Oxford University Press        847   +0.00245    0.00068   0.0152    3.230e-04
+Springer Nature                977   -0.00924    0.00101   0.0790    3.419e-19
 Taylor & Francis              1083   +0.00198    0.00067   0.0081    3.117e-03
 Wiley                         1031   +0.00184    0.00038   0.0222    1.565e-06
 ------------------------------------------------------------------------------
@@ -91,18 +91,18 @@ Structure                            Elsevier                  147  +0.00227   0
 International_Journal_of_Molecular_Sciences MDPI                      136  +0.00120   0.00157   4.447e-01
 Molecules                            MDPI                      153  +0.00259   0.00168   1.247e-01
 Sensors                              MDPI                      170  +0.00911   0.00140   7.889e-10
-Cell_Death_and_Differentiation       Nature / Springer         153  -0.00441   0.00238   6.603e-02
-Nature                               Nature / Springer         160  -0.00984   0.00146   2.716e-10
-Nature_Cell_Biology                  Nature / Springer         147  -0.00719   0.00306   2.028e-02
-Nature_Genetics                      Nature / Springer         133  -0.01749   0.00226   2.340e-12
-Nature_Materials                     Nature / Springer         109  -0.00130   0.00325   6.906e-01
-Nature_Medicine                      Nature / Springer         131  -0.01252   0.00202   6.762e-09
-Nature_Neuroscience                  Nature / Springer         144  -0.00516   0.00272   5.971e-02
 Bioinformatics                       Oxford University Press   148  +0.00497   0.00121   7.086e-05
 Brain                                Oxford University Press   196  +0.00164   0.00159   3.038e-01
 Cerebral_Cortex                      Oxford University Press   169  +0.00211   0.00135   1.188e-01
 Nucleic_Acids_Research               Oxford University Press   180  +0.00170   0.00117   1.481e-01
 Schizophrenia_Bulletin               Oxford University Press   154  +0.00168   0.00161   2.971e-01
+Cell_Death_and_Differentiation       Springer Nature           153  -0.00441   0.00238   6.603e-02
+Nature                               Springer Nature           160  -0.00984   0.00146   2.716e-10
+Nature_Cell_Biology                  Springer Nature           147  -0.00719   0.00306   2.028e-02
+Nature_Genetics                      Springer Nature           133  -0.01749   0.00226   2.340e-12
+Nature_Materials                     Springer Nature           109  -0.00130   0.00325   6.906e-01
+Nature_Medicine                      Springer Nature           131  -0.01252   0.00202   6.762e-09
+Nature_Neuroscience                  Springer Nature           144  -0.00516   0.00272   5.971e-02
 Annals_of_Medicine                   Taylor & Francis          134  +0.00113   0.00151   4.582e-01
 Coastal_Management                   Taylor & Francis          161  +0.00193   0.00110   8.171e-02
 International_Journal_of_Environmental_Health_Research Taylor & Francis          220  -0.00259   0.00119   3.134e-02
@@ -119,25 +119,25 @@ Molecular_Microbiology               Wiley                     153  -0.00226   0
 ==============================================================================
 7. MULTIVARIABLE OLS REGRESSIONS (DV = citations_per_year, HC3 Robust SE)
 ==============================================================================
---- Model 1: active_ratio only (N=5444, R²=0.0078) ---
-  OLS: b=-20.2468  SE=3.1042  p=7.548e-11
-  HC3: b=-20.2468  SE=2.7336  95% CI [-25.6045, -14.8891]  p=1.294e-13
---- Model 2: + Journal Impact Factor (N=5444, R²=0.0830) ---
-  OLS: b=-23.5074  SE=2.9885  p=4.384e-15
-  HC3: b=-23.5074  SE=2.5770  95% CI [-28.5581, -18.4566]  p=7.366e-20
-  JIF: b= +0.8718  SE=0.0774  p=2.069e-29
---- Model 3: + publication year (N=5444, R²=0.0839) ---
-  OLS: b=-23.4402  SE=2.9874  p=5.115e-15
-  HC3: b=-23.4402  SE=2.5751  95% CI [-28.4872, -18.3931]  p=8.812e-20
-  JIF: b= +0.8596  SE=0.0760  p=1.118e-29
---- Model 4: + publisher fixed effects (N=5444, R²=0.0867) ---
-  OLS: b=-26.8592  SE=3.2791  p=3.201e-16
-  HC3: b=-26.8592  SE=2.7542  95% CI [-32.2573, -21.4610]  p=1.807e-22
-  JIF: b= +1.0104  SE=0.1170  p=5.648e-18
---- Model 5: + journal fixed effects (N=5444, R²=0.0981) ---
-  OLS: b=-33.3879  SE=3.6175  p=3.814e-20
-  HC3: b=-33.3879  SE=4.0897  95% CI [-41.4036, -25.3722]  p=3.246e-16
-  JIF: b= +1.2385  SE=0.1942  p=1.786e-10
+--- Model 1: active_ratio only (N=5444, R²=0.0077) ---
+  OLS: b=-20.1397  SE=3.1036  p=9.401e-11
+  HC3: b=-20.1397  SE=2.7342  95% CI [-25.4986, -14.7808]  p=1.759e-13
+--- Model 2: + Journal Impact Factor (N=5444, R²=0.0834) ---
+  OLS: b=-23.4096  SE=2.9871  p=5.522e-15
+  HC3: b=-23.4096  SE=2.5763  95% CI [-28.4590, -18.3601]  p=1.023e-19
+  JIF: b= +0.8743  SE=0.0774  p=1.425e-29
+--- Model 3: + publication year (N=5444, R²=0.0843) ---
+  OLS: b=-23.3442  SE=2.9861  p=6.420e-15
+  HC3: b=-23.3442  SE=2.5746  95% CI [-28.3903, -18.2981]  p=1.221e-19
+  JIF: b= +0.8624  SE=0.0760  p=7.283e-30
+--- Model 4: + publisher fixed effects (N=5444, R²=0.0872) ---
+  OLS: b=-26.8534  SE=3.2776  p=3.149e-16
+  HC3: b=-26.8534  SE=2.7532  95% CI [-32.2495, -21.4573]  p=1.779e-22
+  JIF: b= +1.0101  SE=0.1170  p=5.779e-18
+--- Model 5: + journal fixed effects (N=5444, R²=0.0985) ---
+  OLS: b=-33.3849  SE=3.6158  p=3.698e-20
+  HC3: b=-33.3849  SE=4.0886  95% CI [-41.3985, -25.3714]  p=3.206e-16
+  JIF: b= +1.2380  SE=0.1941  p=1.810e-10
 ==============================================================================
 8. NEGATIVE BINOMIAL REGRESSION (DV = citations_total, offset = log(years_since))
 ==============================================================================
@@ -153,14 +153,14 @@ Molecular_Microbiology               Wiley                     153  -0.00226   0
 ==============================================================================
 9. JIF-NORMALIZED CITATION OUTCOME (citations_per_year / JIF ~ active_ratio)
 ==============================================================================
-Overall (n=5444): b = -0.7632  SE = 0.5054  R² = 0.0004  p = 1.310e-01
+Overall (n=5444): b = -0.7258  SE = 0.5044  R² = 0.0004  p = 1.502e-01
 
   Elsevier                     (n=1047): b = -2.1087  SE = 0.3544  R² = 0.0328  p = 3.655e-09
   MDPI                         (n= 459): b = +5.4680  SE = 1.3520  R² = 0.0346  p = 6.158e-05
-  Nature / Springer            (n= 977): b = -1.6010  SE = 0.1805  R² = 0.0747  p = 3.390e-18
   Oxford University Press      (n= 847): b = -2.3272  SE = 3.2711  R² = 0.0006  p = 4.770e-01
-  Taylor & Francis             (n=1083): b = +5.3753  SE = 1.3312  R² = 0.0149  p = 5.771e-05
-  Wiley                        (n=1031): b = +0.4482  SE = 0.4038  R² = 0.0012  p = 2.673e-01
+  Springer Nature              (n= 977): b = -1.6010  SE = 0.1805  R² = 0.0747  p = 3.390e-18
+  Taylor & Francis             (n=1083): b = +5.3446  SE = 1.3226  R² = 0.0149  p = 5.700e-05
+  Wiley                        (n=1031): b = +0.4481  SE = 0.4038  R² = 0.0012  p = 2.673e-01
 ==============================================================================
 10. BY-PUBLISHER & BY-JOURNAL DESCRIPTIVE SUMMARY (Active Voice)
 ==============================================================================
@@ -168,8 +168,8 @@ Publisher                        n     mean       SD               95% CI
 --------------------------------------------------------------------------
 Elsevier                      1047   0.6521   0.1188   [0.6449, 0.6593]
 MDPI                           459   0.5162   0.1453   [0.5029, 0.5295]
-Nature / Springer              977   0.5734   0.2397   [0.5584, 0.5884]
 Oxford University Press        847   0.5561   0.1424   [0.5465, 0.5657]
+Springer Nature                977   0.5734   0.2397   [0.5584, 0.5884]
 Taylor & Francis              1083   0.5354   0.1518   [0.5263, 0.5444]
 Wiley                         1031   0.7167   0.0887   [0.7113, 0.7221]
 
@@ -193,7 +193,16 @@ By Journal (grouped by Publisher):
   Molecules                              153   0.4736   0.1460   [0.4505, 0.4967]
   Sensors                                170   0.5557   0.1453   [0.5338, 0.5775]
 
-  [Nature / Springer]
+  [Oxford University Press]
+  Journal                                  n     mean       SD               95% CI
+  --------------------------------------------------------------------------------
+  Bioinformatics                         148   0.6343   0.1116   [0.6163, 0.6523]
+  Brain                                  196   0.5211   0.1578   [0.4990, 0.5432]
+  Cerebral_Cortex                        169   0.5398   0.1269   [0.5206, 0.5589]
+  Nucleic_Acids_Research                 180   0.4936   0.1137   [0.4770, 0.5102]
+  Schizophrenia_Bulletin                 154   0.6164   0.1400   [0.5943, 0.6385]
+
+  [Springer Nature]
   Journal                                  n     mean       SD               95% CI
   --------------------------------------------------------------------------------
   Cell_Death_and_Differentiation         153   0.4800   0.2064   [0.4473, 0.5127]
@@ -203,15 +212,6 @@ By Journal (grouped by Publisher):
   Nature_Materials                       109   0.5081   0.2389   [0.4633, 0.5530]
   Nature_Medicine                        131   0.6672   0.1934   [0.6341, 0.7003]
   Nature_Neuroscience                    144   0.5761   0.2476   [0.5356, 0.6165]
-
-  [Oxford University Press]
-  Journal                                  n     mean       SD               95% CI
-  --------------------------------------------------------------------------------
-  Bioinformatics                         148   0.6343   0.1116   [0.6163, 0.6523]
-  Brain                                  196   0.5211   0.1578   [0.4990, 0.5432]
-  Cerebral_Cortex                        169   0.5398   0.1269   [0.5206, 0.5589]
-  Nucleic_Acids_Research                 180   0.4936   0.1137   [0.4770, 0.5102]
-  Schizophrenia_Bulletin                 154   0.6164   0.1400   [0.5943, 0.6385]
 
   [Taylor & Francis]
   Journal                                  n     mean       SD               95% CI
@@ -239,9 +239,9 @@ By Journal (grouped by Publisher):
   year     n  mean_active       SD  mean_cites/yr        SD
 ----------------------------------------------------------
   2005  1117       0.5998   0.1649         7.6490   17.7842
-  2010  1103       0.6099   0.1564         9.8073   61.1761
-  2015  1045       0.5999   0.1675         8.1868   17.8601
-  2020  1115       0.5807   0.1835        14.9876   46.5810
+  2010  1103       0.6099   0.1564         9.7974   61.1676
+  2015  1045       0.5999   0.1675         8.1723   17.8635
+  2020  1115       0.5807   0.1835        14.7789   46.5708
   2025  1064       0.6132   0.1758        13.9492   31.5233
 ==============================================================================
 END OF FULL STATISTICAL SUMMARY

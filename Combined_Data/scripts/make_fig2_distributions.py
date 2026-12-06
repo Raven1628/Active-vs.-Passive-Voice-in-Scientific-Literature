@@ -8,18 +8,18 @@ from scipy import stats
 BASE = "/Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data"
 df = pd.read_csv(os.path.join(BASE, "analysis", "master_combined.csv"))
 
-PUB_ORDER = ("Wiley", "Elsevier", "Nature / Springer", "Oxford University Press", "MDPI", "Taylor & Francis")
+PUB_ORDER = ("Wiley", "Elsevier", "Springer Nature", "Oxford University Press", "MDPI", "Taylor & Francis")
 PALETTE = {
     "Wiley": "#1f77b4",
     "Elsevier": "#ff7f0e",
-    "Nature / Springer": "#2ca02c",
+    "Springer Nature": "#2ca02c",
     "Oxford University Press": "#d62728",
     "MDPI": "#9467bd",
     "Taylor & Francis": "#8c564b",
 }
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16.5, 7.8), dpi=300, gridspec_kw={"width_ratios": (1.0, 1.35), "wspace": 0.72})
-fig.suptitle("Figure 2. Active voice distribution across publishers and individual journals", fontsize=14, fontweight="bold", y=0.98)
+fig.suptitle("Active voice distribution across publishers and individual journals", fontsize=14, fontweight="bold", y=0.98)
 
 # Panel (a): By Publisher
 ax1.text(-0.14, 1.05, "(a)", transform=ax1.transAxes, fontsize=13, fontweight="bold", va="top")

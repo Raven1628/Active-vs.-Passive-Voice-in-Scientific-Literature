@@ -1,8 +1,8 @@
 ==============================================================================
-STATISTICAL SUMMARY — Nature / Springer
+STATISTICAL SUMMARY — Springer Nature
 ==============================================================================
-Generated: 2026-12-04 17:43
-Publisher: Nature / Springer
+Generated: 2026-12-06 13:21
+Publisher: Springer Nature
 Source:    /Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data/analysis/master_combined.csv
 ==============================================================================
 1. SAMPLE DESCRIPTION
@@ -36,8 +36,8 @@ All                              205   190   169   195   218  977
 ==============================================================================
 Active voice score :  mean=0.5734  SD=0.2397  median=0.6406  min=0.0476  max=1.0000
 Passive voice score:  mean=0.4266  SD=0.2397  median=0.3594  min=0.0000  max=0.9524
-Citations per year :  mean=22.9778  SD=55.9520  median=7.0000  min=0.0000  max=1228.3330
-JIF-norm cites/yr  :  mean=0.7836  SD=1.4044  median=0.4015  min=0.0000  max=24.5853
+Citations per year :  mean=22.9778  SD=55.9520  median=7.0000  min=0.0000  max=1228.3333
+JIF-norm cites/yr  :  mean=0.7836  SD=1.4044  median=0.4015  min=0.0000  max=24.5854
 ==============================================================================
 3. WITHIN-PUBLISHER ANOVAs (Across Subsequent Journals & Years)
 ==============================================================================
@@ -63,7 +63,7 @@ Nature_Materials                         109   -0.00130    0.00325   0.0015    6
 Nature_Medicine                          131   -0.01252    0.00202   0.2301    6.762e-09
 Nature_Neuroscience                      144   -0.00516    0.00272   0.0247    5.971e-02
 --------------------------------------------------------------------------------------
-Nature / Springer (Overall)              977   -0.00924    0.00101   0.0790    3.419e-19
+Springer Nature (Overall)                977   -0.00924    0.00101   0.0790    3.419e-19
 ==============================================================================
 5. MULTIVARIABLE OLS REGRESSIONS (DV = citations_per_year, HC3 Robust SE)
 ==============================================================================
@@ -75,7 +75,7 @@ Nature / Springer (Overall)              977   -0.00924    0.00101   0.0790    3
   HC3: b=-54.6392  SE=5.4405  95% CI [-65.3024, -43.9760]  p=9.861e-24
 --- Model 3: + publication year (N=977, R²=0.1384) ---
   OLS: b=-51.2570  SE=7.4016  p=7.904e-12
-  HC3: b=-51.2570  SE=5.6475  95% CI [-62.3259, -40.1880]  p=1.127e-19
+  HC3: b=-51.2570  SE=5.6475  95% CI [-62.3260, -40.1880]  p=1.127e-19
 --- Model 4: + journal fixed effects (N=977, R²=0.1488) ---
   OLS: b=-52.9377  SE=7.8417  p=2.532e-11
   HC3: b=-52.9377  SE=6.0249  95% CI [-64.7462, -41.1292]  p=1.542e-18
@@ -104,11 +104,11 @@ Nature_Neuroscience                      15.46   144   0.5761   0.2476   [0.5356
 Year-by-Year Descriptive Summary:
   year     n  mean_active       SD  mean_cites/yr        SD
   --------------------------------------------------------
-  2005   205       0.6124   0.2316        10.2028   22.3182
+  2005   205       0.6124   0.2316        10.2028   22.3181
   2010   190       0.6988   0.1703        13.2826   26.4482
   2015   169       0.6210   0.2294         9.9371   18.2208
   2020   195       0.4523   0.2392        42.1778  100.0589
   2025   218       0.4989   0.2349        36.3761   53.9898
 ==============================================================================
-END OF STATISTICAL SUMMARY — Nature / Springer
+END OF STATISTICAL SUMMARY — Springer Nature
 ==============================================================================

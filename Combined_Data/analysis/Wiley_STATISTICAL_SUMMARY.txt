@@ -1,7 +1,7 @@
 ==============================================================================
 STATISTICAL SUMMARY — Wiley
 ==============================================================================
-Generated: 2026-12-04 17:43
+Generated: 2026-12-06 13:21
 Publisher: Wiley
 Source:    /Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data/analysis/master_combined.csv
 ==============================================================================
@@ -36,7 +36,7 @@ All                                239   221   191   185   195  1031
 ==============================================================================
 Active voice score :  mean=0.7167  SD=0.0887  median=0.7200  min=0.4219  max=0.9691
 Passive voice score:  mean=0.2833  SD=0.0887  median=0.2800  min=0.0309  max=0.5781
-Citations per year :  mean=3.9690  SD=4.8334  median=2.6670  min=0.0000  max=65.6880
+Citations per year :  mean=3.9690  SD=4.8334  median=2.6667  min=0.0000  max=65.6875
 JIF-norm cites/yr  :  mean=0.9966  SD=1.1492  median=0.6760  min=0.0000  max=11.4253
 ==============================================================================
 3. WITHIN-PUBLISHER ANOVAs (Across Subsequent Journals & Years)
@@ -68,17 +68,17 @@ Wiley (Overall)                         1031   +0.00184    0.00038   0.0222    1
 5. MULTIVARIABLE OLS REGRESSIONS (DV = citations_per_year, HC3 Robust SE)
 ==============================================================================
 --- Model 1: active_ratio only (N=1031, R²=0.0146) ---
-  OLS: b= +6.5899  SE=1.6869  p=9.973e-05
-  HC3: b= +6.5899  SE=2.0201  95% CI [+2.6307, +10.5492]  p=1.105e-03
+  OLS: b= +6.5898  SE=1.6869  p=9.976e-05
+  HC3: b= +6.5898  SE=2.0201  95% CI [+2.6305, +10.5491]  p=1.106e-03
 --- Model 2: + Journal Impact Factor (N=1031, R²=0.0546) ---
-  OLS: b= +3.4832  SE=1.7190  p=4.299e-02
-  HC3: b= +3.4832  SE=1.9531  95% CI [-0.3448, +7.3112]  p=7.451e-02
+  OLS: b= +3.4831  SE=1.7190  p=4.300e-02
+  HC3: b= +3.4831  SE=1.9531  95% CI [-0.3449, +7.3110]  p=7.453e-02
 --- Model 3: + publication year (N=1031, R²=0.0548) ---
-  OLS: b= +3.6573  SE=1.7483  p=3.669e-02
-  HC3: b= +3.6573  SE=2.0366  95% CI [-0.3344, +7.6490]  p=7.253e-02
+  OLS: b= +3.6572  SE=1.7483  p=3.670e-02
+  HC3: b= +3.6572  SE=2.0366  95% CI [-0.3345, +7.6489]  p=7.254e-02
 --- Model 4: + journal fixed effects (N=1031, R²=0.0777) ---
-  OLS: b= +4.3509  SE=1.8581  p=1.940e-02
-  HC3: b= +4.3509  SE=2.3994  95% CI [-0.3519, +9.0537]  p=6.978e-02
+  OLS: b= +4.3507  SE=1.8581  p=1.940e-02
+  HC3: b= +4.3507  SE=2.3994  95% CI [-0.3521, +9.0535]  p=6.980e-02
 ==============================================================================
 6. NEGATIVE BINOMIAL & JIF-NORMALIZED OUTCOMES
 ==============================================================================
@@ -87,7 +87,7 @@ Negative Binomial (N=940 papers with >=1 citation):
   JIF (per +1.0):           IRR = 1.1766  95% CI [1.1170, 1.2393]  p = 8.353e-10
 
 JIF-Normalized Citations (cites/yr / JIF ~ active_ratio, n=1031):
-  b = +0.4482  SE = 0.4038  R² = 0.0012  p = 2.673e-01
+  b = +0.4481  SE = 0.4038  R² = 0.0012  p = 2.673e-01
 ==============================================================================
 7. SUBSEQUENT JOURNALS DESCRIPTIVE SUMMARY (Active Voice)
 ==============================================================================

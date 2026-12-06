@@ -9,11 +9,11 @@ BASE = "/Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data
 df = pd.read_csv(os.path.join(BASE, "analysis", "master_combined.csv"))
 df = df.dropna(subset=["cites_norm", "active_ratio"]).copy()
 
-PUB_ORDER = ("Wiley", "Elsevier", "Nature / Springer", "Oxford University Press", "MDPI", "Taylor & Francis")
+PUB_ORDER = ("Wiley", "Elsevier", "Springer Nature", "Oxford University Press", "MDPI", "Taylor & Francis")
 PALETTE = {
     "Wiley": "#1f77b4",
     "Elsevier": "#ff7f0e",
-    "Nature / Springer": "#2ca02c",
+    "Springer Nature": "#2ca02c",
     "Oxford University Press": "#d62728",
     "MDPI": "#9467bd",
     "Taylor & Francis": "#8c564b",
@@ -50,7 +50,7 @@ nrows = int(np.ceil(n_j / ncols))
 
 fig, axes = plt.subplots(nrows, ncols, figsize=(18, 3.0 * nrows + 1.5), dpi=300)
 axes = np.array(axes).reshape(-1)
-fig.suptitle("Figure S4. JIF-normalized citation rate vs. active voice across all individual journals", fontsize=15, fontweight="bold", y=0.992)
+fig.suptitle("JIF-normalized citation rate vs. active voice across all individual journals", fontsize=15, fontweight="bold", y=0.992)
 
 x_grid = np.linspace(0.25, 0.98, 120)
 

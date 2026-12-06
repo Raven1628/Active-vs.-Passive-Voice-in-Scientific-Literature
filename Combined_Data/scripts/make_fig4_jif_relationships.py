@@ -7,11 +7,11 @@ from scipy import stats
 BASE = "/Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data"
 df = pd.read_csv(os.path.join(BASE, "analysis", "master_combined.csv"))
 
-PUB_ORDER = ("Wiley", "Elsevier", "Nature / Springer", "Oxford University Press", "MDPI", "Taylor & Francis")
+PUB_ORDER = ("Wiley", "Elsevier", "Springer Nature", "Oxford University Press", "MDPI", "Taylor & Francis")
 PALETTE = {
     "Wiley": "#1f77b4",
     "Elsevier": "#ff7f0e",
-    "Nature / Springer": "#2ca02c",
+    "Springer Nature": "#2ca02c",
     "Oxford University Press": "#d62728",
     "MDPI": "#9467bd",
     "Taylor & Francis": "#8c564b",
@@ -45,7 +45,7 @@ j_agg = j_df.groupby(["journal", "publisher"], as_index=False).agg(
 )
 
 fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18.5, 5.5), dpi=300, gridspec_kw={"wspace": 0.32})
-fig.suptitle("Figure 4. Journal Impact Factor (JIF) relationships with active voice and citation rates", fontsize=14.5, fontweight="bold", y=0.99)
+fig.suptitle("Journal Impact Factor (JIF) relationships with active voice and citation rates", fontsize=14.5, fontweight="bold", y=0.99)
 
 # Panel (a): Journal prestige vs. active voice usage
 ax1.text(-0.15, 1.06, "(a)", transform=ax1.transAxes, fontsize=13, fontweight="bold", va="top")
@@ -63,7 +63,7 @@ for pub in pubs:
 
 ax1.text(
     0.04, 0.94,
-    f"Journal-level OLS (n={len(j_agg)}):\nb = {res_j1.slope:+.4f} per log10(JIF)\nR² = {res_j1.rvalue**2:.3f}, p = {fmt_p(res_j1.pvalue)} {p_stars(res_j1.pvalue)}",
+    f"Journal-level OLS (n={len(j_agg)}):\nb = {res_j1.slope:+.4f} per log10(JIF)\nR² = {res_j1.rvalue**2:.4f}, p = {fmt_p(res_j1.pvalue)} {p_stars(res_j1.pvalue)}",
     transform=ax1.transAxes, fontsize=8.2, family="monospace", va="top",
     bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="gray", alpha=0.92), zorder=10
 )
@@ -88,11 +88,11 @@ b_raw = j_df.groupby("bin", observed=True).agg(xm=("active_ratio", "mean"), ym=(
 ax2.errorbar(b_raw["xm"], b_raw["ym"], yerr=1.96 * b_raw["sem"], fmt="o", color="#d62728", markersize=5.5, capsize=3, zorder=4)
 
 y_cap_raw = max(float(np.percentile(j_df["citations_per_year"], 96) * 1.2), 10.0)
-ax2.set_ylim(0.0, y_cap_raw)
+ax2.set_ylim(0.0, 55.0)
 ax2.set_xlim(0.25, 1.0)
 ax2.text(
     0.04, 0.94,
-    f"Paper-level OLS (n={len(j_df)}):\nb = {res_raw.slope:+.2f} cites/yr\nR² = {res_raw.rvalue**2:.3f}, p = {fmt_p(res_raw.pvalue)} {p_stars(res_raw.pvalue)}",
+    f"Paper-level OLS (n={len(j_df)}):\nb = {res_raw.slope:+.2f} cites/yr\nR² = {res_raw.rvalue**2:.4f}, p = {fmt_p(res_raw.pvalue)} {p_stars(res_raw.pvalue)}",
     transform=ax2.transAxes, fontsize=8.2, family="monospace", va="top",
     bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="gray", alpha=0.92), zorder=10
 )
@@ -112,11 +112,11 @@ b_norm = j_df.groupby("bin", observed=True).agg(xm=("active_ratio", "mean"), ym=
 ax3.errorbar(b_norm["xm"], b_norm["ym"], yerr=1.96 * b_norm["sem"], fmt="o", color="#1f77b4", markersize=5.5, capsize=3, zorder=4)
 
 y_cap_norm = max(float(np.ceil(np.percentile(j_df["cites_norm"], 97) * 1.15 * 2) / 2), 2.5)
-ax3.set_ylim(0.0, y_cap_norm)
+ax3.set_ylim(0.0, 6.5)
 ax3.set_xlim(0.25, 1.0)
 ax3.text(
     0.04, 0.94,
-    f"Paper-level OLS (n={len(j_df)}):\nb = {res_norm.slope:+.4f} (SE={res_norm.stderr:.4f})\nR² = {res_norm.rvalue**2:.3f}, p = {fmt_p(res_norm.pvalue)} {p_stars(res_norm.pvalue)}",
+    f"Paper-level OLS (n={len(j_df)}):\nb = {res_norm.slope:+.4f} (SE={res_norm.stderr:.4f})\nR² = {res_norm.rvalue**2:.4f}, p = {fmt_p(res_norm.pvalue)} {p_stars(res_norm.pvalue)}",
     transform=ax3.transAxes, fontsize=8.2, family="monospace", va="top",
     bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="gray", alpha=0.92), zorder=10
 )

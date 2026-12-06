@@ -9,11 +9,11 @@ from scipy import stats
 BASE = "/Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data"
 df = pd.read_csv(os.path.join(BASE, "analysis", "master_combined.csv"))
 
-PUB_ORDER = ("Wiley", "Elsevier", "Nature / Springer", "Oxford University Press", "MDPI", "Taylor & Francis")
+PUB_ORDER = ("Wiley", "Elsevier", "Springer Nature", "Oxford University Press", "MDPI", "Taylor & Francis")
 PALETTE = {
     "Wiley": "#1f77b4",
     "Elsevier": "#ff7f0e",
-    "Nature / Springer": "#2ca02c",
+    "Springer Nature": "#2ca02c",
     "Oxford University Press": "#d62728",
     "MDPI": "#9467bd",
     "Taylor & Francis": "#8c564b",
@@ -47,7 +47,7 @@ ratios = (1.35,) + (1.0,) * nrows
 
 fig = plt.figure(figsize=(15, 4.4 + 3.2 * nrows), dpi=300)
 gs = gridspec.GridSpec(nrows + 1, ncols, height_ratios=ratios, hspace=0.45, wspace=0.28)
-fig.suptitle("Figure S1. Passive voice usage over time across publishers (2005–2025)", fontsize=15, fontweight="bold", y=0.98)
+fig.suptitle("Passive voice usage over time across publishers (2005–2025)", fontsize=15, fontweight="bold", y=0.98)
 
 ax_top = fig.add_subplot(gs[0, :])
 ax_top.text(-0.06, 1.08, "(a)", transform=ax_top.transAxes, fontsize=13, fontweight="bold", va="top")
@@ -70,7 +70,7 @@ for yr, row in grp_all.iterrows():
 
 ax_top.text(
     0.02, 0.93,
-    f"OLS trend: b = {res_all.slope:+.4f}/year\nR² = {res_all.rvalue**2:.3f}, p = {fmt_p(res_all.pvalue)} {p_stars(res_all.pvalue)}\nn = {len(df)} papers ({df['journal'].nunique()} journals)",
+    f"OLS trend: b = {res_all.slope:+.4f}/year\nR² = {res_all.rvalue**2:.2e}, p = {fmt_p(res_all.pvalue)} {p_stars(res_all.pvalue)}\nn = {len(df)} papers ({df['journal'].nunique()} journals)",
     transform=ax_top.transAxes, fontsize=9, family="monospace", va="top", ha="left",
     bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="black", alpha=0.92), zorder=10
 )
@@ -142,7 +142,7 @@ for (journal, pub), sub in df.groupby(["journal", "publisher"]):
 
 sdf = pd.DataFrame(j_slopes).sort_values("slope").reset_index(drop=True)
 fig, ax = plt.subplots(figsize=(10, 0.34 * len(sdf) + 2.2), dpi=300)
-fig.suptitle("Figure S2. Per-journal temporal trends in active voice (2005–2025)", fontsize=13.5, fontweight="bold", y=0.99)
+fig.suptitle("Per-journal temporal trends in active voice (2005–2025)", fontsize=13.5, fontweight="bold", y=0.99)
 ax.axvline(0.0, color="gray", linestyle="--", linewidth=1.1, zorder=1)
 ax.axvline(stats.linregress(df["year"], df["active_ratio"]).slope, color="black", linestyle=":", linewidth=1.1, zorder=1)
 for idx, row in sdf.iterrows():

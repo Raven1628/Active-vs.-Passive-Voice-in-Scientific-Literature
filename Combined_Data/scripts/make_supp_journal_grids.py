@@ -8,11 +8,11 @@ from scipy import stats
 BASE = "/Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data"
 df = pd.read_csv(os.path.join(BASE, "analysis", "master_combined.csv"))
 
-PUB_ORDER = ("Wiley", "Elsevier", "Nature / Springer", "Oxford University Press", "MDPI", "Taylor & Francis")
+PUB_ORDER = ("Wiley", "Elsevier", "Springer Nature", "Oxford University Press", "MDPI", "Taylor & Francis")
 PALETTE = {
     "Wiley": "#1f77b4",
     "Elsevier": "#ff7f0e",
-    "Nature / Springer": "#2ca02c",
+    "Springer Nature": "#2ca02c",
     "Oxford University Press": "#d62728",
     "MDPI": "#9467bd",
     "Taylor & Francis": "#8c564b",
@@ -48,7 +48,7 @@ nrows = int(np.ceil(n_j / ncols))
 
 fig, axes = plt.subplots(nrows, ncols, figsize=(18, 3.0 * nrows + 1.2), dpi=300)
 axes = np.array(axes).reshape(-1)
-fig.suptitle("Figure S3. Active voice usage over time across all individual journals (2005–2025)", fontsize=15, fontweight="bold", y=0.995)
+fig.suptitle("Active voice usage over time across all individual journals (2005–2025)", fontsize=15, fontweight="bold", y=0.995)
 
 x_grid = np.linspace(2005, 2025, 100)
 

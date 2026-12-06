@@ -13,7 +13,7 @@ df = df.dropna(subset=["active_ratio", "publisher", "journal"]).copy()
 PALETTE = {
     "Wiley": "#1f77b4",
     "Elsevier": "#ff7f0e",
-    "Nature / Springer": "#2ca02c",
+    "Springer Nature": "#2ca02c",
     "Oxford University Press": "#d62728",
     "MDPI": "#9467bd",
     "Taylor & Francis": "#8c564b",
@@ -100,7 +100,7 @@ fig, (ax1, ax2) = plt.subplots(
 )
 
 ax1.text(-0.14, 1.03, "(a)", transform=ax1.transAxes, fontsize=13, fontweight="bold", va="top")
-ax1.set_title("Figure 5. Between- and within-publisher variation in active voice usage", loc="left", fontsize=12.5, fontweight="bold", pad=10)
+ax1.set_title("Between- and within-publisher variation in active voice usage", loc="left", fontsize=12.5, fontweight="bold", pad=10)
 
 y_positions = list()
 y_labels = list()

@@ -1,13 +1,13 @@
 ==============================================================================
 COMBINED CROSS-PUBLISHER STATISTICAL SUMMARY
 ==============================================================================
-Generated: 2026-12-04 17:43
+Generated: 2026-12-06 13:21
 Source:    /Users/reganwhite/Desktop/Scientific_Writing/Class_Project/Combined_Data/analysis/master_combined.csv
 ==============================================================================
 1. SAMPLE OVERVIEW
 ==============================================================================
 Total papers:       5444
-Publishers:         6 (Elsevier, MDPI, Nature / Springer, Oxford University Press, Taylor & Francis, Wiley)
+Publishers:         6 (Elsevier, MDPI, Oxford University Press, Springer Nature, Taylor & Francis, Wiley)
 Journals:           35
 Years:              [2005, 2010, 2015, 2020, 2025]
 
@@ -16,8 +16,8 @@ year                     2005  2010  2015  2020  2025   All
 publisher                                                  
 Elsevier                  233   241   215   209   149  1047
 MDPI                       80    83    87    99   110   459
-Nature / Springer         205   190   169   195   218   977
 Oxford University Press   178   156   168   170   175   847
+Springer Nature           205   190   169   195   218   977
 Taylor & Francis          182   212   215   257   217  1083
 Wiley                     239   221   191   185   195  1031
 All                      1117  1103  1045  1115  1064  5444
@@ -26,7 +26,7 @@ All                      1117  1103  1045  1115  1064  5444
 2. OVERALL DESCRIPTIVES & TEMPORAL TREND
 ==============================================================================
 Active voice score:   mean = 0.6006, SD = 0.1702, median = 0.6250
-Citations per year:   mean = 10.9239, SD = 39.1275, median = 3.1250
+Citations per year:   mean = 10.8764, SD = 39.1185, median = 3.0625
 Sample-wide OLS trend (active_ratio ~ year):
   b = -0.00007/year, SE = 0.00033, R2 = 0.0000, p = 8.209e-01
 
@@ -37,17 +37,17 @@ Between-Journal ANOVA:   F(34, 5409) = 73.75, p = 0.000e+00
 3. MULTIVARIABLE OLS REGRESSION (HC3 ROBUST SE, DV = citations_per_year)
 ==============================================================================
                              Model    N  Active_Voice_Coef  HC3_SE  CI_95_Low  CI_95_High   P_Value     R2
-                Model 1: Bivariate 5444           -20.2468  2.7336   -25.6045    -14.8891 1.294e-13 0.0078
-                    Model 2: + JIF 5444           -23.5074  2.5770   -28.5581    -18.4566 7.366e-20 0.0830
-       Model 3: + Publication Year 5444           -23.4402  2.5751   -28.4872    -18.3931 8.812e-20 0.0839
-Model 4: + Publisher Fixed Effects 5444           -26.8592  2.7542   -32.2573    -21.4610 1.807e-22 0.0867
-  Model 5: + Journal Fixed Effects 5444           -33.3879  4.0897   -41.4036    -25.3722 3.246e-16 0.0981
+                Model 1: Bivariate 5444           -20.1397  2.7342   -25.4986    -14.7808 1.759e-13 0.0077
+                    Model 2: + JIF 5444           -23.4096  2.5763   -28.4590    -18.3601 1.023e-19 0.0834
+       Model 3: + Publication Year 5444           -23.3442  2.5746   -28.3903    -18.2981 1.221e-19 0.0843
+Model 4: + Publisher Fixed Effects 5444           -26.8534  2.7532   -32.2495    -21.4573 1.779e-22 0.0872
+  Model 5: + Journal Fixed Effects 5444           -33.3849  4.0886   -41.3985    -25.3714 3.206e-16 0.0985
 
 ==============================================================================
 4. JIF-NORMALIZED CITATION OUTCOME (citations/year / JIF ~ active_ratio)
 ==============================================================================
 N = 5444 papers (JIF > 0)
-b = -0.7632, SE = 0.5054, R2 = 0.0004, p = 1.310e-01
+b = -0.7258, SE = 0.5044, R2 = 0.0004, p = 1.502e-01
 
 ==============================================================================
 5. NEGATIVE BINOMIAL COUNT MODEL (offset = log(years_since), + Publisher FE)
