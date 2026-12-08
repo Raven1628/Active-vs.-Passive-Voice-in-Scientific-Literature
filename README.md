@@ -25,7 +25,7 @@ Final dataset (`N = 5,444` primary research articles across `35` journals and `6
 │       ├── Table_S2_Yearly_Summary.csv          # Table S2 data (2005–2025 cohorts)
 │       ├── Table_S1_TNR.png                     # Table S1 (Times New Roman)
 │       ├── Table_S2_TNR.png                     # Table S2 (Times New Roman)
-│       └── active_voice_manuscript_references_with_tools.ris # EndNote RIS bibliography (16 entries)
+│       └── scientific.writing.library.enlx               # Compressed EndNote library archive
 └── scripts/
     ├── 01_data_collection_and_nlp/              # PDF text cleaning, spaCy parsing, OpenAlex citations, historical JIF merge
     │   ├── 01_extract_clean_text.py
